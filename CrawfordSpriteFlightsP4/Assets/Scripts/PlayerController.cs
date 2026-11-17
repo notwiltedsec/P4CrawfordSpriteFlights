@@ -8,7 +8,7 @@ public class PlayerController : MonoBehaviour
 
     private float elapsedTime = 0f;
     private float score = 0f;
-
+    public float maxSpeed = 5f;
     public float scoreMultiplier = 10f;
     public float thrustForce = 1f;
 
@@ -18,6 +18,7 @@ public class PlayerController : MonoBehaviour
     public GameObject boosterFlame;
     private Label scoreText;
 
+    public GameObject boosterFlame;
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -51,6 +52,10 @@ public class PlayerController : MonoBehaviour
 
             transform.up = direction;
             rb.AddForce(direction * thrustForce);
+            if (rb.linearVelocity.magnitude > maxSpeed)
+            {
+                rb.linearVelocity = rb.linearVelocity.normalized * maxSpeed;
+            }
         }
     }
 void UpdateScore()

@@ -657,6 +657,7 @@ MonoBehaviour:
   scoreMultiplier: 10
   thrustForce: 1
   uiDocument: {fileID: 0}
+  boosterFlame: {fileID: 0}
 --- !u!1 &304604744
 GameObject:
   m_ObjectHideFlags: 0
@@ -701,7 +702,7 @@ GameObject:
   - component: {fileID: 323938296}
   - component: {fileID: 323938295}
   m_Layer: 5
-  m_Name: UIDocument
+  m_Name: ScoreLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
