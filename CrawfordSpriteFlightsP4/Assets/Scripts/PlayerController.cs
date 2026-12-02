@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
+using System.Collections;
+using System.Collections.Generic;
 
 public class PlayerController : MonoBehaviour
 {
@@ -16,9 +18,10 @@ public class PlayerController : MonoBehaviour
 
     public UIDocument uiDocument;
     public GameObject boosterFlame;
+    public GameObject explosionEffect;
     private Label scoreText;
 
-    public GameObject boosterFlame;
+    
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -66,6 +69,7 @@ void UpdateScore()
     }
     void OnCollisionEnter2D(Collision2D collision)
     {
+        Instantiate(explosionEffect, transform.position, transform.rotation);
         Destroy(gameObject);
     }
 
